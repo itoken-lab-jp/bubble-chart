@@ -1,0 +1,29 @@
+{
+  "name": "bubble-chart",
+  "version": "1.0.0.1",
+  "description": "同じ項目のバブルを時期の順に矢印の線でつなぎ、位置と大きさの動きを 1 枚で表示するバブルチャート",
+  "license": "MIT",
+  "private": true,
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "package": "pbiviz package --skip-api",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "d3-scale": "4.0.3",
+    "powerbi-visuals-api": "5.11.1",
+    "powerbi-visuals-utils-formattingmodel": "6.0.4",
+    "powerbi-visuals-utils-formattingutils": "6.1.2",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@types/d3-scale": "4.0.9",
+    "@types/react": "18.3.31",
+    "@types/react-dom": "18.3.7",
+    "powerbi-visuals-tools": "7.2.1",
+    "typescript": "5.5.4"
+  }
+}

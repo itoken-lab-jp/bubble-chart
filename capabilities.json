@@ -1,0 +1,558 @@
+{
+    "dataRoles": [
+        {
+            "displayName": "項目",
+            "description": "線でつなぐ単位の列（事業・店舗・製品など）",
+            "name": "item",
+            "kind": "Grouping"
+        },
+        {
+            "displayName": "時期",
+            "description": "線でつなぐ順番の列（年・年月・日付など）。日付の階層のままでもよい",
+            "name": "period",
+            "kind": "Grouping"
+        },
+        {
+            "displayName": "X 軸",
+            "description": "横の位置にする値",
+            "name": "x",
+            "kind": "Measure"
+        },
+        {
+            "displayName": "Y 軸",
+            "description": "縦の位置にする値",
+            "name": "y",
+            "kind": "Measure"
+        },
+        {
+            "displayName": "サイズ",
+            "description": "円の面積にする値（任意）",
+            "name": "size",
+            "kind": "Measure"
+        },
+        {
+            "displayName": "ツールヒント",
+            "description": "ツールヒントに追加する値（任意）",
+            "name": "tooltips",
+            "kind": "Measure"
+        }
+    ],
+    "dataViewMappings": [
+        {
+            "conditions": [
+                {
+                    "item": {
+                        "max": 1
+                    },
+                    "period": {
+                        "max": 4
+                    },
+                    "x": {
+                        "max": 1
+                    },
+                    "y": {
+                        "max": 1
+                    },
+                    "size": {
+                        "max": 1
+                    }
+                }
+            ],
+            "categorical": {
+                "categories": {
+                    "for": {
+                        "in": "period"
+                    },
+                    "dataReductionAlgorithm": {
+                        "top": {
+                            "count": 1000
+                        }
+                    }
+                },
+                "values": {
+                    "group": {
+                        "by": "item",
+                        "select": [
+                            {
+                                "for": {
+                                    "in": "x"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "y"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "size"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "tooltips"
+                                }
+                            }
+                        ],
+                        "dataReductionAlgorithm": {
+                            "top": {
+                                "count": 500
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    ],
+    "objects": {
+        "bubbles": {
+            "displayName": "バブル",
+            "properties": {
+                "maxSize": {
+                    "displayName": "最大の直径 (px)",
+                    "type": {
+                        "numeric": true
+                    }
+                },
+                "copyButton": {
+                    "displayName": "画像としてコピー",
+                    "type": {
+                        "bool": true
+                    }
+                }
+            }
+        },
+        "dataPoint": {
+            "displayName": "色",
+            "properties": {
+                "fill": {
+                    "displayName": "カラー",
+                    "type": {
+                        "fill": {
+                            "solid": {
+                                "color": true
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "trail": {
+            "displayName": "線",
+            "properties": {
+                "show": {
+                    "displayName": "線",
+                    "type": {
+                        "bool": true
+                    }
+                },
+                "width": {
+                    "displayName": "幅 (px)",
+                    "type": {
+                        "numeric": true
+                    }
+                },
+                "arrows": {
+                    "displayName": "矢印",
+                    "type": {
+                        "bool": true
+                    }
+                }
+            }
+        },
+        "labels": {
+            "displayName": "ラベル",
+            "properties": {
+                "show": {
+                    "displayName": "ラベル",
+                    "type": {
+                        "bool": true
+                    }
+                },
+                "period": {
+                    "displayName": "時期",
+                    "type": {
+                        "bool": true
+                    }
+                },
+                "fontFamily": {
+                    "displayName": "フォント",
+                    "type": {
+                        "formatting": {
+                            "fontFamily": true
+                        }
+                    }
+                },
+                "fontSize": {
+                    "displayName": "文字サイズ",
+                    "type": {
+                        "formatting": {
+                            "fontSize": true
+                        }
+                    }
+                },
+                "bold": {
+                    "displayName": "太字",
+                    "type": {
+                        "bool": true
+                    }
+                },
+                "italic": {
+                    "displayName": "斜体",
+                    "type": {
+                        "bool": true
+                    }
+                },
+                "underline": {
+                    "displayName": "下線",
+                    "type": {
+                        "bool": true
+                    }
+                },
+                "fontColor": {
+                    "displayName": "フォントの色",
+                    "type": {
+                        "fill": {
+                            "solid": {
+                                "color": true
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "quadrants": {
+            "displayName": "4 区画",
+            "properties": {
+                "show": {
+                    "displayName": "4 区画",
+                    "type": {
+                        "bool": true
+                    }
+                },
+                "split": {
+                    "displayName": "区切り",
+                    "type": {
+                        "enumeration": []
+                    }
+                },
+                "xValue": {
+                    "displayName": "X 軸の値",
+                    "type": {
+                        "numeric": true
+                    }
+                },
+                "yValue": {
+                    "displayName": "Y 軸の値",
+                    "type": {
+                        "numeric": true
+                    }
+                },
+                "topLeft": {
+                    "displayName": "左上の名前",
+                    "type": {
+                        "text": true
+                    }
+                },
+                "topRight": {
+                    "displayName": "右上の名前",
+                    "type": {
+                        "text": true
+                    }
+                },
+                "bottomLeft": {
+                    "displayName": "左下の名前",
+                    "type": {
+                        "text": true
+                    }
+                },
+                "bottomRight": {
+                    "displayName": "右下の名前",
+                    "type": {
+                        "text": true
+                    }
+                },
+                "fontFamily": {
+                    "displayName": "フォント",
+                    "type": {
+                        "formatting": {
+                            "fontFamily": true
+                        }
+                    }
+                },
+                "fontSize": {
+                    "displayName": "文字サイズ",
+                    "type": {
+                        "formatting": {
+                            "fontSize": true
+                        }
+                    }
+                },
+                "bold": {
+                    "displayName": "太字",
+                    "type": {
+                        "bool": true
+                    }
+                },
+                "italic": {
+                    "displayName": "斜体",
+                    "type": {
+                        "bool": true
+                    }
+                },
+                "underline": {
+                    "displayName": "下線",
+                    "type": {
+                        "bool": true
+                    }
+                },
+                "fontColor": {
+                    "displayName": "フォントの色",
+                    "type": {
+                        "fill": {
+                            "solid": {
+                                "color": true
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "xAxis": {
+            "displayName": "X 軸",
+            "properties": {
+                "titleShow": {
+                    "displayName": "タイトル",
+                    "type": {
+                        "bool": true
+                    }
+                },
+                "min": {
+                    "displayName": "最小値",
+                    "type": {
+                        "numeric": true
+                    }
+                },
+                "max": {
+                    "displayName": "最大値",
+                    "type": {
+                        "numeric": true
+                    }
+                },
+                "unit": {
+                    "displayName": "表示単位",
+                    "type": {
+                        "enumeration": []
+                    }
+                },
+                "precision": {
+                    "displayName": "値の小数点以下の桁数",
+                    "type": {
+                        "enumeration": []
+                    }
+                },
+                "fontFamily": {
+                    "displayName": "フォント",
+                    "type": {
+                        "formatting": {
+                            "fontFamily": true
+                        }
+                    }
+                },
+                "fontSize": {
+                    "displayName": "文字サイズ",
+                    "type": {
+                        "formatting": {
+                            "fontSize": true
+                        }
+                    }
+                },
+                "bold": {
+                    "displayName": "太字",
+                    "type": {
+                        "bool": true
+                    }
+                },
+                "italic": {
+                    "displayName": "斜体",
+                    "type": {
+                        "bool": true
+                    }
+                },
+                "underline": {
+                    "displayName": "下線",
+                    "type": {
+                        "bool": true
+                    }
+                },
+                "fontColor": {
+                    "displayName": "フォントの色",
+                    "type": {
+                        "fill": {
+                            "solid": {
+                                "color": true
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "yAxis": {
+            "displayName": "Y 軸",
+            "properties": {
+                "titleShow": {
+                    "displayName": "タイトル",
+                    "type": {
+                        "bool": true
+                    }
+                },
+                "min": {
+                    "displayName": "最小値",
+                    "type": {
+                        "numeric": true
+                    }
+                },
+                "max": {
+                    "displayName": "最大値",
+                    "type": {
+                        "numeric": true
+                    }
+                },
+                "unit": {
+                    "displayName": "表示単位",
+                    "type": {
+                        "enumeration": []
+                    }
+                },
+                "precision": {
+                    "displayName": "値の小数点以下の桁数",
+                    "type": {
+                        "enumeration": []
+                    }
+                },
+                "fontFamily": {
+                    "displayName": "フォント",
+                    "type": {
+                        "formatting": {
+                            "fontFamily": true
+                        }
+                    }
+                },
+                "fontSize": {
+                    "displayName": "文字サイズ",
+                    "type": {
+                        "formatting": {
+                            "fontSize": true
+                        }
+                    }
+                },
+                "bold": {
+                    "displayName": "太字",
+                    "type": {
+                        "bool": true
+                    }
+                },
+                "italic": {
+                    "displayName": "斜体",
+                    "type": {
+                        "bool": true
+                    }
+                },
+                "underline": {
+                    "displayName": "下線",
+                    "type": {
+                        "bool": true
+                    }
+                },
+                "fontColor": {
+                    "displayName": "フォントの色",
+                    "type": {
+                        "fill": {
+                            "solid": {
+                                "color": true
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "legend": {
+            "displayName": "凡例",
+            "properties": {
+                "show": {
+                    "displayName": "凡例",
+                    "type": {
+                        "bool": true
+                    }
+                },
+                "fontFamily": {
+                    "displayName": "フォント",
+                    "type": {
+                        "formatting": {
+                            "fontFamily": true
+                        }
+                    }
+                },
+                "fontSize": {
+                    "displayName": "文字サイズ",
+                    "type": {
+                        "formatting": {
+                            "fontSize": true
+                        }
+                    }
+                },
+                "bold": {
+                    "displayName": "太字",
+                    "type": {
+                        "bool": true
+                    }
+                },
+                "italic": {
+                    "displayName": "斜体",
+                    "type": {
+                        "bool": true
+                    }
+                },
+                "underline": {
+                    "displayName": "下線",
+                    "type": {
+                        "bool": true
+                    }
+                },
+                "fontColor": {
+                    "displayName": "フォントの色",
+                    "type": {
+                        "fill": {
+                            "solid": {
+                                "color": true
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "tooltips": {
+        "supportedTypes": {
+            "default": true,
+            "canvas": true
+        },
+        "roles": [
+            "tooltips"
+        ]
+    },
+    "sorting": {
+        "implicit": {
+            "clauses": [
+                {
+                    "role": "period",
+                    "direction": 2
+                }
+            ]
+        }
+    },
+    "supportsHighlight": true,
+    "supportsKeyboardFocus": true,
+    "supportsLandingPage": true,
+    "privileges": []
+}

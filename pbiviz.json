@@ -1,0 +1,26 @@
+{
+  "visual": {
+    "name": "bubbleChart",
+    "displayName": "バブルチャート by itoken lab",
+    "guid": "BubbleChart1CCD290764954C4DB6B1A1E420B48376",
+    "visualClassName": "Visual",
+    "version": "1.0.0.1",
+    "description": "同じ項目のバブルを時期の順に矢印の線でつなぎ、位置と大きさの動きを 1 枚で表示するバブルチャート",
+    "supportUrl": "https://github.com/itoken-lab-jp/bubble-chart/issues",
+    "gitHubUrl": "https://github.com/itoken-lab-jp/bubble-chart"
+  },
+  "apiVersion": "5.11.1",
+  "author": {
+    "name": "itoken_lab",
+    "email": "itoken.lab.jp@gmail.com"
+  },
+  "assets": {
+    "icon": "assets/icon.png"
+  },
+  "externalJS": null,
+  "style": "style/visual.less",
+  "capabilities": "capabilities.json",
+  "dependencies": null,
+  "stringResources": [],
+  "version": "1.0.0.1"
+}

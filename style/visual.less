@@ -1,0 +1,49 @@
+/* 書式ペインで変える色と文字は、SVG の属性か style で渡す（ここに書くと CSS が勝ち、書式ペインの値が効かない） */
+
+.bc-root {
+    position: relative;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    user-select: none;
+}
+
+.bc-svg {
+    display: block;
+    touch-action: none;
+}
+
+.bc-plot {
+    cursor: crosshair;
+}
+
+.bc-bubble {
+    cursor: pointer;
+    outline: none;
+
+    &:hover,
+    &:focus-visible {
+        stroke: var(--bc-focus);
+        stroke-width: 2px;
+    }
+}
+
+.bc-trail,
+.bc-label {
+    cursor: pointer;
+}
+
+.bc-message {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    padding: 12px;
+    font-family: "Segoe UI", sans-serif;
+    font-size: 12px;
+    line-height: 1.6;
+    text-align: center;
+}
